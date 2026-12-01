@@ -3,6 +3,18 @@
   "ral_no": "9005",
   "ral_isim": "JET BLACK",
   "base_no": "3",
+  "product": "PILOT QD TOPCOAT BASE 3 (18 LT)",
+  "formul": "SB140 - Jotun Formül",
+  "colorant_cost": "1175.73",
+  "maliyet": "1175.73",
+  "can_size": "18L",
+  "lt": 18
+},
+
+  {
+  "ral_no": "9005",
+  "ral_isim": "JET BLACK",
+  "base_no": "3",
   "product": "CONSEAL TU BASE 3 (18 LT)",
   "formul": "SB140 - Jotun Formül",
   "colorant_cost": "1175.73",
