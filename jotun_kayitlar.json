@@ -1,5 +1,27 @@
 [ 
   {
+  "ral_no": "7021",
+  "ral_isim": "BLACK GREY",
+  "base_no": "3",
+  "product": "CONSEAL TU BASE 3 (18 LT)",
+  "formul": "SB090 WT047 YX006.8 - Jotun Formül",
+  "colorant_cost": "1229.02",
+  "maliyet": "1229.02",
+  "can_size": "18L",
+  "lt": 18
+},
+{
+  "ral_no": "7021",
+  "ral_isim": "BLACK GREY",
+  "base_no": "3",
+  "product": "CONSEAL TU BASE 3 (4.5 LT)",
+  "formul": "SB090 WT047 YX006.8 - Jotun Formül",
+  "colorant_cost": "307.25",
+  "maliyet": "307.25",
+  "can_size": "4.5L",
+  "lt": 4.5
+},
+  {
   "ral_no": "9005",
   "ral_isim": "JET BLACK",
   "base_no": "3",
