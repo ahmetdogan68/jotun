@@ -1,4 +1,28 @@
-[ {
+[ 
+  {
+  "ral_no": "9003",
+  "ral_isim": "SIGNAL WHITE",
+  "base_no": "1",
+  "product": "JOTAFLOOR PU TC BASE 1 (18 LT)",
+  "formul": "WB003.5 YX000.2 - Jotun Formül",
+  "colorant_cost": "23.04",
+  "maliyet": "23.04",
+  "can_size": "18L",
+  "lt": 18
+},
+{
+  "ral_no": "9003",
+  "ral_isim": "SIGNAL WHITE",
+  "base_no": "1",
+  "product": "JOTAFLOOR PU TC BASE 1 (4.5 LT)",
+  "formul": "WB003.5 YX000.2 - Jotun Formül",
+  "colorant_cost": "5.76",
+  "maliyet": "5.76",
+  "can_size": "4.5L",
+  "lt": 4.5
+},
+  
+  {
   "ral_no": "1019",
   "ral_isim": "GRAUBEIGE",
   "base_no": "2",
