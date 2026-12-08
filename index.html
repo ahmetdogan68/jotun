@@ -110,7 +110,6 @@ function isCompB(s){return /COMP\.?\s*B/i.test(s||'')}
 function isComp(s){return isCompA(s)||isCompB(s)}
 function is20LT(ad){return /\(20\s*LT\)/i.test(ad||'') || ad.toUpperCase().includes('20 LT');}
 function getSetLT(ad){return is20LT(ad) ? 20 : 18;}
-/* DUZELTILDI - A+B / COMP / LT farki artik fiyati bozmuyor */
 function norm(s){let u=(s||'').toUpperCase();u=u.replace(/\(.*LT.*?\)/gi,'');u=u.replace(/COMP\.?\s*[AB]/gi,'');u=u.replace(/\bA\s*\+\s*B\b/g,'');u=u.replace(/A\+B/g,'');u=u.replace(/T\/U/g,'TU');u=u.replace(/[^A-Z0-9]/g,'');return u;}
 function findExactPrice(productName){let up=productName.trim().toUpperCase();let ex=urunler.find(u=>u[0].trim().toUpperCase()===up);if(ex && ex[1]>0) return ex[1];let n=norm(productName);let same=urunler.filter(u=>norm(u[0])===n && u[1]>0);if(same.length){return same[0][1];}return null;}
 function findCompPair(name){let up=name.toUpperCase().trim();let n=norm(name);if(!n) return null;let setLT=getSetLT(name);let myLT=parseLT(name);let all=urunler.map((u,i)=>({ad:u[0],fiyat:u[1],parsed:parseLT(u[0]),i,setLT:getSetLT(u[0])}));let sameFamily=all.filter(o=>o.ad.toUpperCase().trim()!==up && norm(o.ad)===n);if(!sameFamily.length) return null;let wantB=isCompA(name),wantA=isCompB(name),isBase=!isComp(name);let cands=sameFamily;if(wantB) cands=cands.filter(o=>isCompB(o.ad));else if(wantA) cands=cands.filter(o=>isCompA(o.ad));else if(isBase) cands=cands.filter(o=>isCompB(o.ad));if(!cands.length) return null;cands.forEach(o=>{o.score=0;if(o.setLT!==setLT) o.score+=100;if(myLT>0 && o.parsed>0){o.score+=Math.abs((myLT+o.parsed)-setLT)*10;if(setLT===18 && o.parsed>=1.4 && o.parsed<=2.2) o.score-=5;if(setLT===20 && o.parsed>=1.8 && o.parsed<=2.5) o.score-=5;}});cands.sort((a,b)=>a.score-b.score);let best=cands[0];if(!best) return null;return {ad:best.ad, lt:best.parsed||trueLTFromSet(best.ad), fiyat:best.fiyat, i:best.i, parsed:best.parsed, setLT:best.setLT};}
@@ -118,6 +117,27 @@ function trueLTFromSet(ad){let p=parseLT(ad);if(p>0) return p;let setLT=getSetLT
 function getRalHex(kod){if(!kod) return '#777';let r=ralList.find(x=>String(x.kod).trim()===String(kod).trim());return r?r.hex:'#777';}
 function getContrast(hex){try{let c=hex.replace('#','');if(c.length===3) c=c.split('').map(x=>x+x).join('');let r=parseInt(c.substr(0,2),16), g=parseInt(c.substr(2,2),16), b=parseInt(c.substr(4,2),16);let l=(0.299*r+0.587*g+0.114*b)/255;return l>0.6?'#111':'#fff';}catch(e){return '#fff'}}
 async function tryFetch(urls){for(let u of urls){try{let r=await fetch(u,{cache:'no-store'});if(r.ok){let t=await r.text();t=t.replace(/^\uFEFF/,'').trim();t=t.replace(/,\s*([\]}])/g,'$1');t=t.replace(/"fiyat"\s*:\s*(\d+),(\d+)/g,'"fiyat": $1.$2');let j=JSON.parse(t);if(j&&j.length>0)return {data:j};}}catch(e){console.log('fetch hata',u,e.message);}}return null}
+
+function parseProductsText(txt){
+  txt=String(txt||'').replace(/^\uFEFF/,'').trim();
+  txt=txt.replace(/"fiyat"\s*:\s*(\d+),(\d+)/g,'"fiyat": $1.$2');
+  txt=txt.replace(/,\s*([\]}])/g,'$1');
+  try{let j=JSON.parse(txt);if(Array.isArray(j))return j;if(j&&Array.isArray(j.products))return j.products;if(j&&Array.isArray(j.data))return j.data;if(j&&j.ad)return [j];}catch(e){}
+  try{let f=txt;if(!f.endsWith(']')){f=f.replace(/,\s*$/,'');if(!f.endsWith(']'))f=f+']';}let j=JSON.parse(f);if(Array.isArray(j))return j;}catch(e){}
+  let out=[];let re=/"ad"\s*:\s*"([^"]+)"[\s\S]{0,600}?\"fiyat\"\s*:\s*"?([\d.,]+)"?/g;let m;
+  while((m=re.exec(txt))!==null){out.push({ad:m[1],fiyat:m[2]});}
+  return out;
+}
+function dedupKayitlar(list){
+  let m=new Map();
+  (list||[]).forEach(function(x){let k=(x.product||'').trim().toUpperCase()+'_'+String(x.ral_no||'').trim();let cur=m.get(k);let cost=function(v){let n=parseFloat(String(v==null?'':v).replace(',','.'));return isNaN(n)?0:n;};if(!cur)m.set(k,x);else if(cost(x.colorant_cost)>cost(cur.colorant_cost))m.set(k,x);else if(!cur.formul&&x.formul)m.set(k,x);});
+  return Array.from(m.values());
+}
+async function fetchAllProducts(urls){
+  let out=[];
+  for(let u of urls){try{let r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;let txt=await r.text();let j=parseProductsText(txt);if(Array.isArray(j)&&j.length)out=out.concat(j);}catch(e){console.log('urun fetch hata',u,e.message);}}
+  return out;
+}
 async function tryFetchKayit(){let urls=['https://raw.githubusercontent.com/ahmetdogan68/jotun/refs/heads/main/jotun_kayitlar.json?v='+Date.now(),'https://raw.githubusercontent.com/ahmetdogan68/jotun/main/jotun/jotun_kayitlar.json?v='+Date.now(),'https://cdn.jsdelivr.net/gh/ahmetdogan68/jotun@main/jotun_kayitlar.json?v='+Date.now(),'./jotun/jotun_kayitlar.json?v='+Date.now(),'https://raw.githubusercontent.com/ahmetdogan68/jotun/main/jotun_kayitlar.json?v='+Date.now(),'https://cdn.jsdelivr.net/gh/ahmetdogan68/jotun@main/jotun_kayitlar.json?v='+Date.now(),'https://github.com/ahmetdogan68/jotun/blob/main/jotun_kayitlar.json?raw=true&v='+Date.now(),'./jotun_kayitlar.json?v='+Date.now()];for(let u of urls){try{let r=await fetch(u,{cache:'no-store'});if(!r.ok) continue;let txt=await r.text();txt=txt.replace(/^\uFEFF/,'').trim();txt=txt.replace(/,\s*([\]}])/g,'$1');let j=JSON.parse(txt);if(Array.isArray(j)&&j.length>0){return {data:j};}}catch(e){console.log('kayit fetch hata',u,e.message);}}return null;}
 async function bulutGet(){return [];}
 async function bulutPost(obj){return false;}
@@ -130,9 +150,11 @@ function saveSet(){saveF();ayar.kar=parseFloat(document.getElementById('setKar')
 function kurGuncelleLocal(){let v=document.getElementById('setDolarVisible').value;document.getElementById('setDolar').value=v;let buyuk=document.getElementById('kurBuyuk'); if(buyuk) buyuk.innerText=v||'-'; calc(); let status=document.getElementById('kurStatus'); if(status){status.innerText='MANUEL'; status.style.display='inline-block';}}
 function kurGuncelleLocalEuro(){let v=document.getElementById('setEuroVisible').value;document.getElementById('setEuro').value=v;let buyuk=document.getElementById('euroBuyuk'); if(buyuk) buyuk.innerText=v||'-';}
 async function loadAll(){
-let pr=await tryFetch(['https://raw.githubusercontent.com/ahmetdogan68/jotun/refs/heads/main/products.json?v='+Date.now(),'https://raw.githubusercontent.com/ahmetdogan68/jotun/main/products.json?v='+Date.now(),'https://github.com/ahmetdogan68/jotun/blob/main/products.json?raw=true&v='+Date.now(),'./products.json?v='+Date.now()]);
-if(pr&&pr.data){let bl=pr.data.map(o=>({ad:(o.ad||'').trim(),fiyat:parsePrice(o.fiyat),parsed:parseLT(o.ad||'') }));bl.sort((a,b)=>a.ad.toUpperCase().localeCompare(b.ad.toUpperCase(),'tr'));urunler=bl.map(o=>[o.ad,o.fiyat]);}let rr=await tryFetch(['https://raw.githubusercontent.com/ahmetdogan68/jotun/refs/heads/main/ral.json?v='+Date.now(),'./ral.json?v='+Date.now()]);if(rr&&rr.data) ralList=rr.data;let jr=await tryFetchKayit();if(jr&&jr.data){kayitlar=jr.data;}else{document.getElementById('cloudInfo').innerText='JSON HATA';document.getElementById('cloudInfo').style.background='#E53935';document.getElementById('cloudInfo').style.color='#fff';}
+let prData=await fetchAllProducts(['https://raw.githubusercontent.com/ahmetdogan68/jotun/refs/heads/main/products.json?v='+Date.now(),'https://raw.githubusercontent.com/ahmetdogan68/jotun/main/products.json?v='+Date.now(),'https://raw.githubusercontent.com/ahmetdogan68/jotun/refs/heads/main/jotun/products.json?v='+Date.now(),'https://raw.githubusercontent.com/ahmetdogan68/jotun/main/jotun/products.json?v='+Date.now(),'https://cdn.jsdelivr.net/gh/ahmetdogan68/jotun@main/products.json?v='+Date.now(),'https://cdn.jsdelivr.net/gh/ahmetdogan68/jotun@main/jotun/products.json?v='+Date.now(),'./products.json?v='+Date.now(),'./jotun/products.json?v='+Date.now()]);
+if(prData&&prData.length){let mm=new Map();prData.forEach(function(o){let ad=(o.ad||'').trim();if(!ad)return;let f=parsePrice(o.fiyat);let k=ad.toUpperCase();if(!mm.has(k)||(f>0&&mm.get(k).fiyat===0)||(f>mm.get(k).fiyat))mm.set(k,{ad:ad,fiyat:f,parsed:parseLT(ad)});});let bl=Array.from(mm.values());bl.sort(function(a,b){return a.ad.toUpperCase().localeCompare(b.ad.toUpperCase(),'tr');});urunler=bl.map(function(o){return [o.ad,o.fiyat];});}
+let rr=await tryFetch(['https://raw.githubusercontent.com/ahmetdogan68/jotun/refs/heads/main/ral.json?v='+Date.now(),'./ral.json?v='+Date.now()]);if(rr&&rr.data) ralList=rr.data;let jr=await tryFetchKayit();if(jr&&jr.data){kayitlar=dedupKayitlar(jr.data);}else{document.getElementById('cloudInfo').innerText='JSON HATA';document.getElementById('cloudInfo').style.background='#E53935';document.getElementById('cloudInfo').style.color='#fff';}
 let merged=kayitlar.map(o=>({...o}));
+if(urunler.length===0){let ci=document.getElementById('cloudInfo');if(ci){ci.innerText='URUN YOK - products.json okunamadi';ci.style.background='#E53935';ci.style.color='#fff';}}
 document.getElementById('canliSay').innerText=urunler.length;document.getElementById('ralSay').innerText=ralList.length||'-';document.getElementById('kayitSay').innerText=kayitlar.length;
 if(kayitlar.length>0){document.getElementById('cloudInfo').innerText='JSON '+kayitlar.length;}
 document.getElementById('setFirma').value=ayar.firmaAdi||'';document.getElementById('setFL').value=ayar.firmaLogo||'';document.getElementById('setKase').value=ayar.kaseLogo||'';document.getElementById('setAdres').value=ayar.firmaAdres||'';document.getElementById('setMail').value=ayar.firmaMail||'';document.getElementById('setWeb').value=ayar.firmaWeb||'';document.getElementById('setTel').value=ayar.telefon||'';document.getElementById('setBanka').value=ayar.firmaBanka||'';document.getElementById('setVeren').value=ayar.teklifVeren||'';
@@ -157,7 +179,7 @@ function filterUrun(){
   let h=[];
   if(tempRal && kayitlar.length>0){
     let f=kayitlar.filter(x=>String(x.ral_no).trim()===String(tempRal).trim());
-    let m=new Map();f.forEach(x=>{let k=(x.product||'').trim().toUpperCase()+'_'+String(x.ral_no).trim();if(!m.has(k))m.set(k,x)});
+    let m=new Map();f.forEach(x=>{let k=(x.product||'').trim().toUpperCase()+'_'+String(x.ral_no).trim();if(!m.has(k))m.set(k,x);else if(parseFloat(String(x.colorant_cost||'0').replace(',','.'))||0 > parseFloat(String(m.get(k).colorant_cost||'0').replace(',','.'))||0)m.set(k,x)});
     secKayit=Array.from(m.values());
     secKayit.forEach((k,i)=>{
       let livePrice=findExactPrice(k.product);
