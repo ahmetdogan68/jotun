@@ -1,5 +1,17 @@
 [ 
-[ {
+{
+  "ral_no": "1018",
+  "ral_isim": "ZINC YELLOW",
+  "base_no": "2",
+  "product": "PILOT QD TOPCOAT BASE 2 (18 LT)",
+  "formul": "AP006 GR000.4 YS229.4 - Jotun Formül",
+  "colorant_cost": "5651.11",
+  "maliyet": "5651.11",
+  "can_size": "18L",
+  "lt": 18
+},
+  
+{
   "ral_no": "1019",
   "ral_isim": "GRAUBEIGE",
   "base_no": "2",
