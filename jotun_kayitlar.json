@@ -3,6 +3,18 @@
   "ral_no": "9002",
   "ral_isim": "GREY WHITE",
   "base_no": "1",
+  "product": "PILOT QD TOPCOAT BASE 1 (18 LT)",
+  "formul": "SB002.4 YX004 - Jotun Formül",
+  "colorant_cost": "51.2",
+  "maliyet": "51.2",
+  "can_size": "18L",
+  "lt": 18
+},
+
+  {
+  "ral_no": "9002",
+  "ral_isim": "GREY WHITE",
+  "base_no": "1",
   "product": "CONSEAL TU BASE 1 (18 LT)",
   "formul": "SB002.7 YX004 - Jotun Formül",
   "colorant_cost": "53.75",
