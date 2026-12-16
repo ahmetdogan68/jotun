@@ -296,7 +296,7 @@
 {"ad": "Barrier 90, A+B (8.75 LT)", "kategori": "Çinko Astar", "lt": 8.75, "kati_madde": 58, "karisim": "6 --- 1", "inceltici": "17", "fiyat": 98.6},
 {"ad": "Resist 78, A+B (11.6 LT)", "kategori": "Çinko Astar", "lt": 11.6, "kati_madde": 72, "karisim": "4 -- 25", "inceltici": "", "fiyat": 76.2},
 {"ad": "Resist 86, A+B (10.6 LT)", "kategori": "Çinko Astar", "lt": 10.6, "kati_madde": 67, "karisim": "4 -- 25", "inceltici": "", "fiyat": 86.2},
-{"ad": "Optipro Express Primer, Grey, A+B (19.5 LT)", "kategori": "Genel Endüstri", "lt": 19.5, "kati_madde": 54, "karisim": "5,5 --- 1", "inceltici": "64 -- 67", "fiyat": 6.5},
+{"ad": "Optipro Express Primer, Grey, A+B (19.5 LT)", "kategori": "Genel Endüstri", "lt": 19.5, "kati_madde": 54, "karisim": "5,5 --- 1", "inceltici": "64 -- 67", "fiyat": 6.5}, 
 {"ad": "Optipro Universal Primer, Grey, A+B (17.5 LT)", "kategori": "Genel Endüstri", "lt": 17.5, "kati_madde": 48, "karisim": "2,5 --- 1", "inceltici": "64", "fiyat": 6.5},
 {"ad": "Optipro Acyrlic Primer, Grey, A+B (20 LT)", "kategori": "Genel Endüstri", "lt": 20.0, "kati_madde": 40, "karisim": "4 --- 1", "inceltici": "65 -- 68", "fiyat": 35.0},
 {"ad": "Optipro Ultimate Shine, Base 1, A+B (15 LT)", "kategori": "Genel Endüstri", "lt": 15.0, "kati_madde": 50, "karisim": "2 --- 1", "inceltici": "65 -- 68", "fiyat": 42.0},
