@@ -3,6 +3,28 @@
   "ral_no": "5007",
   "ral_isim": "BRILLANT BLUE",
   "base_no": "3",
+  "product": "CONSEAL TU BASE 3 (18 LT)",
+  "formul": "BL029 SB007.2 VL017.5 WT069.8 - Jotun Formül",
+  "colorant_cost": "1299.27",
+  "maliyet": "1299.27",
+  "can_size": "18L",
+  "lt": 18
+},
+{
+  "ral_no": "5007",
+  "ral_isim": "BRILLANT BLUE",
+  "base_no": "3",
+  "product": "CONSEAL TU BASE 3 (4.5 LT)",
+  "formul": "BL029 SB007.2 VL017.5 WT069.8 - Jotun Formül",
+  "colorant_cost": "324.82",
+  "maliyet": "324.82",
+  "can_size": "4.5L",
+  "lt": 4.5
+},
+ {
+  "ral_no": "5007",
+  "ral_isim": "BRILLANT BLUE",
+  "base_no": "3",
   "product": "FUTURA CLASSIC BASE 3 (18 LT)",
   "formul": "BL029 SB007.2 VL017.5 WT069.8 - Jotun Formül",
   "colorant_cost": "1299.27",
