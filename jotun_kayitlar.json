@@ -1,5 +1,27 @@
 [
  {
+  "ral_no": "3020",
+  "ral_isim": "VERKEHRSROT",
+  "base_no": "3",
+  "product": "HARDTOP XP BASE 3 (18 LT)",
+  "formul": "RD164.8 AP119.3 RX003.8 - Jotun Formül",
+  "colorant_cost": "4217.58",
+  "maliyet": "4217.58",
+  "can_size": "18L",
+  "lt": 18
+},
+{
+  "ral_no": "3020",
+  "ral_isim": "VERKEHRSROT",
+  "base_no": "3",
+  "product": "HARDTOP XP BASE 3 (4.5 LT)",
+  "formul": "RD164.8 AP119.3 RX003.8 - Jotun Formül",
+  "colorant_cost": "1054.39",
+  "maliyet": "1054.39",
+  "can_size": "4.5L",
+  "lt": 4.5
+},
+ {
   "ral_no": "5007",
   "ral_isim": "BRILLANT BLUE",
   "base_no": "3",
