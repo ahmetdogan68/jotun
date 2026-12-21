@@ -1,15 +1,16 @@
 [
- {
+{
   "ral_no": "7021",
   "ral_isim": "BLACK GREY",
-  "base_no": "",
-  "product": " BASE  (18 LT)",
-  "formul": "Jotun Formül",
-  "colorant_cost": "0",
-  "maliyet": "0",
+  "base_no": "3",
+  "product": "OPTIPRO UNIVERSAL TOPCOAT BASE 3 (18 LT)",
+  "formul": "GB003.1 SB073 WT038 YX005.7 - Jotun Formül",
+  "colorant_cost": "1035.30",
+  "maliyet": "1035.30",
   "can_size": "18L",
   "lt": 18
 },
+
  {
   "ral_no": "3020",
   "ral_isim": "VERKEHRSROT",
