@@ -1,5 +1,16 @@
 [
  {
+  "ral_no": "7021",
+  "ral_isim": "BLACK GREY",
+  "base_no": "",
+  "product": " BASE  (18 LT)",
+  "formul": "Jotun Formül",
+  "colorant_cost": "0",
+  "maliyet": "0",
+  "can_size": "18L",
+  "lt": 18
+},
+ {
   "ral_no": "3020",
   "ral_isim": "VERKEHRSROT",
   "base_no": "3",
