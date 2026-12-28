@@ -43,12 +43,12 @@
   "can_size": "4.5L",
   "lt": 4.5
 },
-  {
+ {
   "ral_no": "2004",
   "ral_isim": "PURE ORANGE",
-  "base_no": "HARDTOP AX",
-  "product": "RD017 RA070 WT048 BASE HARDTOP AX (18 LT)",
-  "formul": "Formula changed last 6 months - Jotun Formül",
+  "base_no": "6",
+  "product": "HARDTOP AX BASE 6 (18 LT)",
+  "formul": "RD017 RA070 WT048 - Jotun Formül",
   "colorant_cost": "2414.78",
   "maliyet": "2414.78",
   "can_size": "18L",
@@ -57,9 +57,9 @@
 {
   "ral_no": "2004",
   "ral_isim": "PURE ORANGE",
-  "base_no": "HARDTOP AX",
-  "product": "RD017 RA070 WT048 BASE HARDTOP AX (4.5 LT)",
-  "formul": "Formula changed last 6 months - Jotun Formül",
+  "base_no": "6",
+  "product": "HARDTOP AX BASE 6 (4.5 LT)",
+  "formul": "RD017 RA070 WT048 - Jotun Formül",
   "colorant_cost": "603.70",
   "maliyet": "603.70",
   "can_size": "4.5L",
