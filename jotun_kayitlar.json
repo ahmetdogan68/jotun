@@ -1,5 +1,27 @@
 [
   {
+  "ral_no": "9005",
+  "ral_isim": "JET BLACK",
+  "base_no": "3",
+  "product": "HARDTOP AX BASE 3 (18 LT)",
+  "formul": "SB160 - Jotun Formül",
+  "colorant_cost": "1356.86",
+  "maliyet": "1356.86",
+  "can_size": "18L",
+  "lt": 18
+},
+{
+  "ral_no": "9005",
+  "ral_isim": "JET BLACK",
+  "base_no": "3",
+  "product": "HARDTOP AX BASE 3 (4.5 LT)",
+  "formul": "SB160 - Jotun Formül",
+  "colorant_cost": "339.21",
+  "maliyet": "339.21",
+  "can_size": "4.5L",
+  "lt": 4.5
+},
+  {
   "ral_no": "3020",
   "ral_isim": "TRAFFIC RED",
   "base_no": "3",
