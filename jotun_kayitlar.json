@@ -1,5 +1,27 @@
 [
   {
+  "ral_no": "1028",
+  "ral_isim": "MELON YELLOW",
+  "base_no": "5",
+  "product": "CONSEAL TU BASE 5 (18 LT)",
+  "formul": "AP206 RA003.8 WT001.6 - Jotun Formül",
+  "colorant_cost": "3423.75",
+  "maliyet": "3423.75",
+  "can_size": "18L",
+  "lt": 18
+},
+{
+  "ral_no": "1028",
+  "ral_isim": "MELON YELLOW",
+  "base_no": "5",
+  "product": "CONSEAL TU BASE 5 (4.5 LT)",
+  "formul": "AP206 RA003.8 WT001.6 - Jotun Formül",
+  "colorant_cost": "855.94",
+  "maliyet": "855.94",
+  "can_size": "4.5L",
+  "lt": 4.5
+},
+  {
   "ral_no": "9005",
   "ral_isim": "JET BLACK",
   "base_no": "3",
