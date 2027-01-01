@@ -1,5 +1,27 @@
 [
   {
+  "ral_no": "8019",
+  "ral_isim": "GREY BROWN",
+  "base_no": "3",
+  "product": "CONSEAL TU BASE 3 (18 LT)",
+  "formul": "RX014.2 SB048.4 WT029.7 YX027.7 - Jotun Formül",
+  "colorant_cost": "1005.71",
+  "maliyet": "1005.71",
+  "can_size": "18L",
+  "lt": 18
+},
+{
+  "ral_no": "8019",
+  "ral_isim": "GREY BROWN",
+  "base_no": "3",
+  "product": "CONSEAL TU BASE 3 (4.5 LT)",
+  "formul": "RX014.2 SB048.4 WT029.7 YX027.7 - Jotun Formül",
+  "colorant_cost": "251.43",
+  "maliyet": "251.43",
+  "can_size": "4.5L",
+  "lt": 4.5
+},
+  {
   "ral_no": "1028",
   "ral_isim": "MELON YELLOW",
   "base_no": "5",
